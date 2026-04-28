@@ -1,45 +1,57 @@
 package com.fic.mobile_app_base_compose.ui.screens.home
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 fun HomeScreen() {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = Color(0xFFE1F5FE) // cambio visual 1 (color fondo)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
     ) {
-        Column(
+
+        // 🔹 Título centrado
+        Text(
+            text = "Home Screen",
+            fontSize = 28.sp,
             modifier = Modifier
-                .fillMaxSize()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxWidth(),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // 🔹 Row con icono + texto
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-
-            Text(
-                text = "Hola",
-                fontSize = 30.sp, // cambio visual 2 (tamaño)
-                color = Color(0xFF01579B)
+            Icon(
+                imageVector = Icons.Default.Home,
+                contentDescription = "Icono Home"
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.width(8.dp))
 
-            Text(
-                text = "Bienvenido a la app"
-            )
+            Text(text = "Bienvenido a la aplicación")
+        }
 
-            Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-            Button(onClick = { }) {
-                Text("Continuar")
-            }
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Continuar")
         }
     }
 }
