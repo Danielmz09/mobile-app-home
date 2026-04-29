@@ -1,57 +1,47 @@
 package com.fic.mobile_app_base_compose.ui.screens.home
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.sp
+import com.fic.mobile_app_base_compose.R
 
 @Composable
 fun HomeScreen() {
+
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+        modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_main))
     ) {
 
-        // 🔹 Título centrado
-        Text(
-            text = "Home Screen",
-            fontSize = 28.sp,
-            modifier = Modifier
-                .fillMaxWidth(),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        // 🔹 Row con icono + texto
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 imageVector = Icons.Default.Home,
-                contentDescription = "Icono Home"
+                contentDescription = stringResource(id = R.string.home_title),
+                modifier = Modifier.size(dimensionResource(id = R.dimen.icon_size))
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(id = R.dimen.spacing_small)))
 
-            Text(text = "Bienvenido a la aplicación")
+            Text(
+                text = stringResource(id = R.string.home_title)
+            )
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Continuar")
-        }
+        Text(
+            text = stringResource(id = R.string.home_subtitle)
+        )
+
     }
+
 }
