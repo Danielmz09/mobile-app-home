@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.sp
 import com.fic.mobile_app_base_compose.R
+import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun HomeScreen() {
@@ -41,7 +42,30 @@ fun HomeScreen() {
         Text(
             text = stringResource(id = R.string.home_subtitle)
         )
+        Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
+
+        InfoField(label = "Correo", value = "danielito@gmail.com")
+
+        InfoField(label = "Teléfono", value = "6671234567")
+
+        InfoField(label = "Ubicación", value = "Culiacán, Sinaloa")
 
     }
 
+}
+@Composable
+fun InfoField(label: String, value: String) {
+    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
 }
